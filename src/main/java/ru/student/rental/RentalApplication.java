@@ -4,6 +4,8 @@ import io.micrometer.prometheusmetrics.PrometheusConfig;
 import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.sun.net.httpserver.HttpServer;
+import ru.student.rental.metrics.DemoEndpoints;
 import ru.student.rental.metrics.MetricsServer;
 import ru.student.rental.model.Owner;
 import ru.student.rental.model.Property;
@@ -28,7 +30,7 @@ public final class RentalApplication {
 
     public static void main(String[] args) throws IOException {
         PrometheusMeterRegistry registry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
-        MetricsServer.start(registry);
+        HttpServer server = MetricsServer.start(registry);
         LOGGER.info("Метрики доступны по адресу http://localhost:{}/metrics", MetricsServer.PORT);
 
         RentalContractRepository repository = new InMemoryRentalContractRepository();
@@ -73,5 +75,9 @@ public final class RentalApplication {
         } catch (IllegalArgumentException exception) {
             LOGGER.info("Повторный номер договора отклонен: {}", exception.getMessage());
         }
+
+        DemoEndpoints.register(server, rentalService, apartment);
+        LOGGER.info("Успешная операция: http://localhost:{}/demo/success", MetricsServer.PORT);
+        LOGGER.info("Ошибочная операция: http://localhost:{}/demo/error", MetricsServer.PORT);
     }
 }
