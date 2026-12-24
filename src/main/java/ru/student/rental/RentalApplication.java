@@ -1,10 +1,15 @@
 package ru.student.rental;
 
-import io.micrometer.prometheusmetrics.PrometheusConfig;
-import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
+import java.io.IOException;
+import java.time.LocalDate;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import com.sun.net.httpserver.HttpServer;
+
+import io.micrometer.prometheusmetrics.PrometheusConfig;
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
 import ru.student.rental.metrics.DemoEndpoints;
 import ru.student.rental.metrics.MetricsServer;
 import ru.student.rental.model.Owner;
@@ -15,11 +20,8 @@ import ru.student.rental.repository.InMemoryRentalContractRepository;
 import ru.student.rental.repository.RentalContractRepository;
 import ru.student.rental.service.RentalService;
 
-import java.io.IOException;
-import java.time.LocalDate;
-
 /**
- * Точка сборки приложения и демонстрация основного сценария.
+ * Точка сборки приложения и демонстрация основного сценария....
  */
 public final class RentalApplication {
 

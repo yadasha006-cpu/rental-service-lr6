@@ -1,17 +1,18 @@
 package ru.student.rental.metrics;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
+
 /**
  * Отдаёт метрики Micrometer по адресу /metrics для scrape Prometheus.
- * Порт 8081 выбран потому, что 8080 занят Jenkins.
+
  */
 public final class MetricsServer {
 
